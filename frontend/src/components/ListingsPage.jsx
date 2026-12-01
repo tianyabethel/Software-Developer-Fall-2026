@@ -13,6 +13,7 @@ export default function ListingsPage({ onSelectProperty }) {
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
+const [sortBy, setSortBy] = useState("price");
 
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
@@ -26,11 +27,12 @@ export default function ListingsPage({ onSelectProperty }) {
 
       try {
         const params = {
-          limit: ITEMS_PER_PAGE,
-          offset: (currentPage - 1) * ITEMS_PER_PAGE,
-          ...filters,
-        };
-
+  limit: ITEMS_PER_PAGE,
+  offset: (currentPage - 1) * ITEMS_PER_PAGE,
+  sortBy,
+  sortOrder: "ASC",
+  ...filters,
+};
         const cleanParams = Object.fromEntries(
           Object.entries(params).filter(
             ([key, value]) =>
@@ -60,7 +62,7 @@ export default function ListingsPage({ onSelectProperty }) {
     return () => {
       cancelled = true;
     };
-  }, [filters, currentPage]);
+  }, [filters, currentPage, sortBy]);
 
   function handleSearch(activeFilters) {
     setCurrentPage(1);
@@ -91,7 +93,22 @@ export default function ListingsPage({ onSelectProperty }) {
           Explore available property listings.
         </p>
       </header>
-
+<div>
+  <label htmlFor="sortBy">Sort properties: </label>
+  <select
+    id="sortBy"
+    value={sortBy}
+    onChange={(e) => {
+      setSortBy(e.target.value);
+      setCurrentPage(1);
+    }}
+  >
+    <option value="price">Price</option>
+    <option value="beds">Bedrooms</option>
+    <option value="dateListed">Date Listed</option>
+    <option value="lotSize">Lot Size</option>
+  </select>
+</div>
       <PropertyFilters
         onSearch={handleSearch}
         onClear={handleClear}

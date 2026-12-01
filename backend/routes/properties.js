@@ -11,7 +11,9 @@ router.get("/", async (req, res) => {
       minPrice,
       maxPrice,
       beds,
-      baths,
+            baths,
+      sortBy = "price",
+      sortOrder = "ASC",
       limit = 20,
       offset = 0,
     } = req.query;
@@ -31,7 +33,29 @@ router.get("/", async (req, res) => {
         error: "offset must be a non-negative integer",
       });
     }
+    // Validate sorting
+    const sortColumns = {
+  price: "L_SystemPrice",
+  beds: "L_Keyword2",
+  dateListed: "OnMarketDate",
+  lotSize: "LotSizeSquareFeet",
+};
 
+    if (!Object.prototype.hasOwnProperty.call(sortColumns, sortBy)) {
+      return res.status(400).json({
+        error: "Invalid sort field",
+      });
+    }
+
+    const parsedSortOrder = sortOrder.toUpperCase();
+
+    if (!["ASC", "DESC"].includes(parsedSortOrder)) {
+      return res.status(400).json({
+        error: "sortOrder must be ASC or DESC",
+      });
+    }
+
+    const orderBy = sortColumns[sortBy];
     // Validate numeric filters
     const numericFilters = [
       ["minPrice", minPrice],
@@ -111,6 +135,7 @@ router.get("/", async (req, res) => {
       SELECT *
       FROM rets_property
       ${whereClause}
+      ORDER BY ${orderBy} ${parsedSortOrder}
       LIMIT ? OFFSET ?
     `;
 

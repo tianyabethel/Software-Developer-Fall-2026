@@ -101,8 +101,12 @@ export default function PropertyDetailPage({ propertyId, onBack }) {
 
     function handleKeyDown(event) {
       if (event.key === "Escape") setLightboxOpen(false);
-      if (event.key === "ArrowLeft") previousPhoto();
-      if (event.key === "ArrowRight") nextPhoto();
+      if (event.key === "ArrowLeft") {
+        setPhotoIndex((index) => (index - 1 + photos.length) % photos.length);
+      }
+      if (event.key === "ArrowRight") {
+        setPhotoIndex((index) => (index + 1) % photos.length);
+      }
     }
 
     window.addEventListener("keydown", handleKeyDown);

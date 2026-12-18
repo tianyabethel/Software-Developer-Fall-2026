@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 function getFirstPhoto(value) {
   if (!value) return null;
 
@@ -75,3 +77,34 @@ export default function PropertyCard({ property, onClick }) {
     </article>
   );
 }
+
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    L_Photos: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.array,
+    ]),
+    L_Address: PropTypes.string,
+    L_AddressStreet: PropTypes.string,
+    L_SystemPrice: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]),
+    L_City: PropTypes.string,
+    L_State: PropTypes.string,
+    L_Keyword2: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]),
+    LM_Dec_3: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]),
+    LM_Int2_3: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]),
+  }).isRequired,
+  onClick: PropTypes.func,
+};
